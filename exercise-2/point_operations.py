@@ -1,68 +1,69 @@
 import math
+from global_utils import separator
 
 
-def mostrar_cuadrantes(punto1, punto2):
+def show_quadrants(point1, point2):
     print("\n--- CUADRANTES ---")
-    print(f"Punto 1 {punto1}: {punto1.cuadrante()}")
-    print(f"Punto 2 {punto2}: {punto2.cuadrante()}")
+    print(f"Punto 1 {point1}: {point1.quadrant()}")
+    print(f"Punto 2 {point2}: {point2.quadrant()}")
 
 
-def mostrar_vector(punto1, punto2):
+def show_vector(point1, point2):
     print("\n--- VECTOR ---")
-    vector = punto1.vector(punto2.x, punto2.y)
-    print(f"Vector desde {punto1} hasta {punto2}: {vector}")
+    vector = point1.vector(point2.x, point2.y)
+    print(f"Vector desde {point1} hasta {point2}: {vector}")
 
 
-def mostrar_distancia(punto1, punto2):
+def show_distance(point1, point2):
     print("\n--- DISTANCIA ---")
-    punto1.distancia(punto2.x, punto2.y)
+    point1.distancia(point2.x, point2.y)
 
 
-def mostrar_informacion_puntos(punto1, punto2):
+def show_point_information(point1, point2):
     print("\n--- INFORMACIÓN DE LOS PUNTOS ---")
-    print(f"Punto 1: {punto1}")
-    print(f"Punto 2: {punto2}")
+    print(f"Punto 1: {point1}")
+    print(f"Punto 2: {point2}")
 
 
-def mostrar_resumen_completo(punto1, punto2):
-    print("\n" + "="*50)
+def show_complete_summary(point1, point2):
+    print(separator)
     print("RESUMEN COMPLETO")
-    print("="*50)
+    print(separator)
 
-    print("\n- PUNTOS:")
-    print(f"   Punto 1: {punto1}")
-    print(f"   Punto 2: {punto2}")
+    print("\n-> PUNTOS:")
+    print(f"Punto 1: {point1}")
+    print(f"Punto 2: {point2}")
 
-    print("\n- CUADRANTES:")
-    print(f"   Punto 1: {punto1.cuadrante()}")
-    print(f"   Punto 2: {punto2.cuadrante()}")
+    print("\n-? CUADRANTES:")
+    print(f"Punto 1: {point1.quadrant()}")
+    print(f"Punto 2: {point2.quadrant()}")
 
-    print("\n- VECTOR:")
-    vector = punto1.vector(punto2.x, punto2.y)
-    print(f"   Vector desde {punto1} hasta {punto2}: {vector}")
+    print("\n-> VECTOR:")
+    vector = point1.vector(point2.x, point2.y)
+    print(f"Vector desde {point1} hasta {point2}: {vector}")
 
-    print("\n- DISTANCIA:")
-    dx = punto2.x - punto1.x
-    dy = punto2.y - punto1.y
-    distancia = math.sqrt(dx**2 + dy**2)
-    print(f"   La distancia entre {punto1} y {punto2} es: {distancia:.2f}")
+    print("\n-> DISTANCIA:")
+    dx = point2.x - point1.x
+    dy = point2.y - point1.y
+    distance = math.sqrt(dx**2 + dy**2)
+    print(f"La distancia entre {point1} y {point2} es: {distance:.2f}")
 
-    print("\n" + "="*50)
+    print(separator)
 
 
-def ejecutar_opcion(opcion, punto1, punto2):
-    if opcion == "1":
-        mostrar_cuadrantes(punto1, punto2)
-    elif opcion == "2":
-        mostrar_vector(punto1, punto2)
-    elif opcion == "3":
-        mostrar_distancia(punto1, punto2)
-    elif opcion == "4":
-        mostrar_informacion_puntos(punto1, punto2)
-    elif opcion == "5":
-        mostrar_resumen_completo(punto1, punto2)
-    elif opcion == "0":
-        print("\n¡Hasta luego! Saliendo del programa...")
+def execute_option(option, point1, point2):
+    if option == "1":
+        show_quadrants(point1, point2)
+    elif option == "2":
+        show_vector(point1, point2)
+    elif option == "3":
+        show_distance(point1, point2)
+    elif option == "4":
+        show_point_information(point1, point2)
+    elif option == "5":
+        show_complete_summary(point1, point2)
+    elif option == "0":
+        print("\nChau! Saliendo del programa...")
         return False
     else:
         print("\nOpción no válida. Por favor, selecciona una opción del menú.")

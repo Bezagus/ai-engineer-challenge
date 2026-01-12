@@ -1,4 +1,4 @@
-def solicitar_string():
+def request_string():
     while True:
         print("\nIngresa el string para jugar:")
         print("(Solo letras MAYÚSCULAS, sin espacios)")

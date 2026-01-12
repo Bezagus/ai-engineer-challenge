@@ -1,6 +1,6 @@
 from global_utils import separator
 
-def mostrar_instrucciones():
+def show_instructions():
     print("\nTHE MINION GAME")
     print(separator)
     print("\nReglas del juego:")
